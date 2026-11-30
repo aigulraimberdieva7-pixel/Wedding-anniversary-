@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F7F2EA" />
+  <title>Диана &amp; Данияр — Үйлөнүү тоюна чакыруу | 25.04.2027</title>
+
+  <!-- Кооз Serif жана заманбап Кириллица колдогон шрифттер -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Конвертти ачуу — 3-вариант (Interactive Envelope Overlay) -->
+  <div id="envelope-overlay" class="envelope-overlay" role="dialog" aria-modal="true" aria-label="Үйлөнүү конверти">
+    <div class="envelope-ambient-glow" aria-hidden="true"></div>
+
+    <div class="envelope-scene">
+      <p class="envelope-kicker">Сизге арналган чакыруу</p>
+
+      <div id="wedding-envelope" class="envelope">
+        <!-- Конверттин арткы бети -->
+        <div class="envelope-back"></div>
+
+        <!-- Ичинен чыгуучу чакыруу картасы -->
+        <div class="envelope-card" aria-hidden="true">
+          <span class="card-ornament">✦</span>
+          <p class="card-couple">Diana &amp; Daniyar</p>
+          <p class="card-date">25 · 04 · 2027</p>
+          <p class="card-place">Ала Тоо рестораны</p>
+        </div>
+
+        <!-- Конверттин сол, оң жана астыңкы чөнтөктөрү -->
+        <div class="envelope-flap-left"></div>
+        <div class="envelope-flap-right"></div>
+        <div class="envelope-flap-bottom"></div>
+
+        <!-- Конверттин үстүнкү капкагы -->
+        <div class="envelope-flap-top">
+          <span class="envelope-top-title">Diana &amp; Daniyar</span>
+        </div>
+
+        <!-- Ортодогу алтын мөөр -->
+        <button
+          type="button"
+          id="wax-seal-btn"
+          class="wax-seal"
+          aria-label="Алтын мөөр — чакырууну ачуу"
+        >
+          <span class="wax-seal-ring">
+            <span class="wax-seal-monogram">D &amp; D</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="envelope-actions">
+        <button type="button" id="open-invitation-btn" class="btn-gold-primary">
+          ЧАКЫРУУНУ АЧУУ
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Калкып жүрүүчү музыка башкаруу панели -->
+  <aside id="music-widget" class="music-widget is-hidden" aria-label="Музыка башкаруу">
+    <button type="button" id="music-toggle-btn" class="music-btn" aria-pressed="false">
+      <span class="music-disc" id="music-disc" aria-hidden="true">♪</span>
+      <span id="music-btn-label" class="music-btn-label">Музыканы угуу</span>
+    </button>
+  </aside>
+
+  <!-- Аудио элемент -->
+  <audio id="bg-music" src="assets/2_5397951271690868888.mp3" loop preload="auto"></audio>
+
+  <!-- Негизги Үйлөнүү Чакыруу Сайты -->
+  <main id="invitation-content" class="invitation-main is-locked">
+    <!-- Назик декоративдик гүл жана роза SVG элементтери -->
+    <svg class="botanical-corner botanical-top-left" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+      <path d="M12 12 C68 18, 128 58, 178 128" stroke="#C5A059" stroke-width="1.2" stroke-linecap="round" opacity="0.65"/>
+      <path d="M52 24 C46 54, 62 78, 86 84 C88 56, 74 34, 52 24 Z" fill="#EFE4D2" stroke="#C5A059" stroke-width="1"/>
+      <path d="M98 52 C126 48, 148 64, 152 90 C124 92, 102 76, 98 52 Z" fill="#EFE4D2" stroke="#C5A059" stroke-width="1"/>
+      <circle cx="34" cy="34" r="14" fill="#FBF8F3" stroke="#C5A059" stroke-width="1.1"/>
+      <circle cx="34" cy="34" r="6" fill="#E6D2B5"/>
+      <circle cx="136" cy="104" r="10" fill="#FBF8F3" stroke="#C5A059" stroke-width="1"/>
+      <circle cx="136" cy="104" r="4" fill="#E6D2B5"/>
+    </svg>
+
+    <!-- 1. БАШКЫ ЭКРАН & БАШКЫ ЧАКЫРУУ -->
+    <header class="hero-section" id="top">
+      <div class="hero-frame reveal-item">
+        <div class="hero-image-wrap">
+          <img
+            src="assets/1000085337.jpg"
+            alt="Диана жана Даниярдын түбөлүктүү убадасы жана шакектери"
+            class="hero-image"
+          />
+          <div class="hero-image-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="hero-content">
+          <p class="hero-subtitle">Сүйүү &amp; Үй-бүлө күнү</p>
+          <h1 class="hero-main-quote">
+            «Биздин сүйүү баяныбыздын эң бактылуу күнүнө сиздерди күтөбүз!»
+          </h1>
+
+          <div class="couple-names-banner">
+            <span class="couple-name">Диана</span>
+            <span class="couple-amp" aria-hidden="true">&amp;</span>
+            <span class="couple-name">Данияр</span>
+          </div>
+
+          <div class="wedding-date-pill">25 АПРЕЛЬ 2027</div>
+
+          <p class="hero-secondary-quote">
+            «Бул өзгөчө күнү биздин кубанычыбызды тең бөлүшүүгө чакырабыз!»
+          </p>
+
+          <a href="#story" class="scroll-cue" aria-label="Төмөн карай өтүү">
+            <span>Чакырууну барактаңыз</span>
+            <span class="scroll-line" aria-hidden="true"></span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. КҮН САНАГЫ (COUNTDOWN TIMER) -->
+    <section class="section countdown-section" id="countdown" aria-labelledby="countdown-heading">
+      <div class="container reveal-item">
+        <span class="section-eyebrow">Түбөлүк биримдикке саналуу убакыт</span>
+        <h2 id="countdown-heading" class="section-title">25 Апрель 2027 · 18:00</h2>
+        <div class="gold-divider" aria-hidden="true"><span>✿</span></div>
+
+        <div class="countdown-grid" role="timer" aria-live="off">
+          <div class="countdown-card">
+            <span id="cd-days" class="countdown-number">000</span>
+            <span class="countdown-label">Күн</span>
+          </div>
+          <div class="countdown-card">
+            <span id="cd-hours" class="countdown-number">00</span>
+            <span class="countdown-label">Саат</span>
+          </div>
+          <div class="countdown-card">
+            <span id="cd-minutes" class="countdown-number">00</span>
+            <span class="countdown-label">Мүнөт</span>
+          </div>
+          <div class="countdown-card">
+            <span id="cd-seconds" class="countdown-number">00</span>
+            <span class="countdown-label">Секунд</span>
+          </div>
+        </div>
+
+        <p id="countdown-status-note" class="countdown-note">
+          Жүрөктөр биригип, жаңы өмүр баракталчу өзгөчө көз ирмемге чейин...
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. СҮЙҮҮ БАЯНЫ БӨЛҮГҮ -->
+    <section class="section story-section" id="story" aria-labelledby="story-heading">
+      <div class="container">
+        <div class="story-card reveal-item">
+          <div class="story-photo-box">
+            <img
+              src="assets/1000085336.jpg"
+              alt="Диана жана Даниярдын романтикалуу көз ирмеми"
+              class="story-photo"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="story-text-box">
+            <span class="section-eyebrow">Биздин жол</span>
+            <h2 id="story-heading" class="section-title">Сүйүү баяны</h2>
+            <div class="gold-divider left-aligned" aria-hidden="true"><span>❧</span></div>
+
+            <p class="story-paragraph">
+              Кээ бир жолугушуулар жөн гана убакыттын өтүшү менен эмес, жүрөктүн тынч, бирок бекем туюму менен башталат. Биздин тарыхыбыз да ушундай жылуу сезимден, узун баарлашуулардан жана бири-бирибизге болгон терең ишенимден куралды.
+            </p>
+            <p class="story-paragraph">
+              Ар бир күн, ар бир күлкү жана ар бир сыноо бизди ого бетер жакындатып, экөөбүз бир бүтүн дүйнө экенибизди далилдеди. Эми ошол сүйүүнү жакындарыбыздын ак батасы жана жылуу маанайы менен түбөлүк үй-бүлөгө айлантууга даярбыз.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ТОЙДУН ПРОГРАММАСЫ ЖАНА ЖЕРИ -->
+    <section class="section details-section" id="details" aria-labelledby="details-heading">
+      <div class="container reveal-item">
+        <span class="section-eyebrow">Майрамдык кече</span>
+        <h2 id="details-heading" class="section-title">Тойдун программасы жана жери</h2>
+        <div class="gold-divider" aria-hidden="true"><span>❀</span></div>
+
+        <div class="details-grid">
+          <article class="detail-card">
+            <div class="detail-icon" aria-hidden="true">✦</div>
+            <h3 class="detail-label">Датасы</h3>
+            <p class="detail-value">25-апрель, 2027-жыл</p>
+            <p class="detail-sub">Жекшемби · Ак нике жана той салтанаты</p>
+          </article>
+
+          <article class="detail-card">
+            <div class="detail-icon" aria-hidden="true">◔</div>
+            <h3 class="detail-label">Башталышы</h3>
+            <p class="detail-value">18:00</p>
+            <p class="detail-sub">Конокторду тосуп алуу жана кеченин ачылышы</p>
+          </article>
+
+          <article class="detail-card">
+            <div class="detail-icon" aria-hidden="true">❖</div>
+            <h3 class="detail-label">Өтүүчү жер</h3>
+            <p class="detail-value">Бишкек шаары, Ала Тоо рестораны</p>
+            <p class="detail-sub">Сиздерди көркөм дасторкон жана майрамдык маанай күтөт</p>
+          </article>
+        </div>
+
+        <div class="map-cta-wrap">
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=%D0%90%D0%BB%D0%B0+%D0%A2%D0%BE%D0%BE+%D1%80%D0%B5%D1%81%D1%82%D0%BE%D1%80%D0%B0%D0%BD%D1%8B+%D0%91%D0%B8%D1%88%D0%BA%D0%B5%D0%BA"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-outline-gold"
+          >
+            <span aria-hidden="true">📍</span>
+            <span>Google Maps аркылуу картаны ачуу</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. СҮРӨТ ГАЛЕРЕЯСЫ -->
+    <section class="section gallery-section" id="gallery" aria-labelledby="gallery-heading">
+      <div class="container">
+        <div class="section-header-center reveal-item">
+          <span class="section-eyebrow">Эстелик көз ирмемдер</span>
+          <h2 id="gallery-heading" class="section-title">Биздин сүрөттөр</h2>
+          <div class="gold-divider" aria-hidden="true"><span>✿</span></div>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-item reveal-item">
+            <img
+              src="assets/1000085335.jpg"
+              alt="Жашыл бактагы романтикалуу бий жана ак көйнөк"
+              loading="lazy"
+            />
+          </figure>
+
+          <figure class="gallery-item reveal-item">
+            <img
+              src="assets/1000085333.jpg"
+              alt="Диана жана Даниярдын нурлуу портрети"
+              loading="lazy"
+            />
+          </figure>
+
+          <figure class="gallery-item reveal-item">
+            <img
+              src="assets/1000085332.jpg"
+              alt="Алтын шакектер жана назик кол кармашуу"
+              loading="lazy"
+            />
+          </figure>
+
+          <figure class="gallery-item reveal-item">
+            <img
+              src="assets/1000085331.jpg"
+              alt="Күн нуруна бөлөнгөн жаратылыштагы кубанычтуу көз ирмем"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. КОНОКТОРГО АРНАЛГАН ЧАКЫРУУ СӨЗДӨРҮ -->
+    <section class="section wishes-section" id="wishes" aria-labelledby="wishes-heading">
+      <div class="container reveal-item">
+        <div class="wishes-box">
+          <span class="section-eyebrow">Сиздин катышууңуз — биздин бакыт</span>
+          <h2 id="wishes-heading" class="section-title">Урматтуу коноктор</h2>
+          <div class="gold-divider" aria-hidden="true"><span>❧</span></div>
+
+          <p class="wishes-text">
+            Өмүрүбүздөгү эң маанилүү жана ыйык күндө сиздердин мээримдүү жүзүңүздөрдү, ак батаңыздарды жана жылуу сөздөрүңүздөрдү көрүү биз үчүн чоң сыймык. Сиздер менен бирге өткөргөн ар бир мүнөт биздин эсибизде эң кооз эскерүү болуп сакталат.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. RSVP — ТОЙГО КАТЫШУУНУ ТАСТЫКТОО -->
+    <section class="section rsvp-section" id="rsvp" aria-labelledby="rsvp-heading">
+      <div class="container reveal-item">
+        <div class="rsvp-card">
+          <span class="section-eyebrow">Жообуңузду күтөбүз</span>
+          <h2 id="rsvp-heading" class="section-title">Тойго катышууну тастыктоо</h2>
+          <div class="gold-divider" aria-hidden="true"><span>✦</span></div>
+          <p class="rsvp-subtitle">
+            Майрамды алдын ала кооз даярдоо үчүн келүү же келбөөңүздү белгилеп коюңуз.
+          </p>
+
+          <form id="rsvp-form" class="rsvp-form" novalidate>
+            <!-- 1. Аты-жөнү -->
+            <div class="form-group">
+              <label for="guest-name" class="form-label">Аты-жөнү <span aria-hidden="true">*</span></label>
+              <input
+                type="text"
+                id="guest-name"
+                name="guestName"
+                class="form-input"
+                placeholder="Мисалы: Айпери"
+                autocomplete="name"
+                required
+              />
+            </div>
+
+            <!-- 2. Келем / Келбейм -->
+            <div class="form-group">
+              <span class="form-label">Тойго катышууңуз <span aria-hidden="true">*</span></span>
+              <div class="choice-group" role="group" aria-label="Келем же Келбейм тандоо">
+                <button type="button" class="choice-btn" data-attendance="Келем">
+                  Келем
+                </button>
+                <button type="button" class="choice-btn" data-attendance="Келбейм">
+                  Келбейм
+                </button>
+              </div>
+              <input type="hidden" id="guest-attendance" name="attendance" value="" />
+            </div>
+
+            <!-- 3. Канча адам келесиздер? -->
+            <div id="guest-count-group" class="form-group">
+              <label for="guest-count" class="form-label">Канча адам келесиздер? <span aria-hidden="true">*</span></label>
+              <div class="counter-control">
+                <button type="button" id="decrease-guests" class="counter-btn" aria-label="Санын азайтуу">−</button>
+                <input
+                  type="number"
+                  id="guest-count"
+                  name="guestCount"
+                  class="form-input counter-input"
+                  min="1"
+                  max="20"
+                  value="2"
+                  inputmode="numeric"
+                  required
+                />
+                <button type="button" id="increase-guests" class="counter-btn" aria-label="Санын көбөйтүү">+</button>
+              </div>
+            </div>
+
+            <!-- Түзүлүүчү билдирүүнүн алдын ала көрүнүшү -->
+            <div class="message-preview-box" aria-live="polite">
+              <span class="preview-title">WhatsApp билдирүүсү:</span>
+              <pre id="whatsapp-message-preview" class="preview-text">Маалыматтарды толтурсаңыз, даяр билдирүү ушул жерде көрүнөт.</pre>
+            </div>
+
+            <!-- Чоң WhatsApp баскычы -->
+            <button
+              type="button"
+              id="whatsapp-submit-btn"
+              class="btn-whatsapp"
+              disabled
+              aria-disabled="true"
+            >
+              <span class="wa-icon" aria-hidden="true">💬</span>
+              <span>WhatsApp аркылуу жооп берүү</span>
+            </button>
+
+            <p id="rsvp-helper-text" class="rsvp-helper">
+              Баскыч активдүү болушу үчүн аты-жөнүңүздү жазып, «Келем» же «Келбейм» баскычын тандаңыз.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. ЖЫЙЫНТЫК БӨЛҮМ -->
+    <footer class="closing-section" id="closing">
+      <div class="container reveal-item">
+        <span class="closing-ornament" aria-hidden="true">✿</span>
+        <h2 class="closing-title">Сиздерди күтөбүз!</h2>
+        <p class="closing-couple">Диана &amp; Данияр</p>
+        <p class="closing-meta">25.04.2027 · Бишкек ш., Ала Тоо рестораны · 18:00</p>
+        <a href="#top" class="back-to-top">Жогору көтөрүлүү ↑</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+  </html>
+  
