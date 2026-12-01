@@ -1,0 +1,948 @@
+/* ==========================================================================
+   LUXURY WEDDING INVITATION — MOBILE-FIRST STYLESHEET
+   Palette: Snow White, Champagne, Soft Beige, Warm Gold
+   ========================================================================== */
+
+:root {
+  --bg-ivory: #FAF7F2;
+  --bg-champagne: #F3ECE0;
+  --bg-beige: #EAE0D0;
+  --surface-card: #FFFDF9;
+  --gold-primary: #C29B52;
+  --gold-dark: #9D7833;
+  --gold-light: #E5CFA3;
+  --gold-border: rgba(194, 155, 82, 0.35);
+  --text-dark: #2C251E;
+  --text-muted: #6B5E50;
+  --wa-green: #25D366;
+  --wa-green-dark: #1AA850;
+
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --shadow-soft: 0 14px 36px rgba(68, 52, 27, 0.08);
+  --shadow-gold: 0 10px 26px rgba(194, 155, 82, 0.24);
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 12px;
+  --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-dark);
+  background: linear-gradient(180deg, var(--bg-ivory) 0%, var(--bg-champagne) 52%, var(--bg-ivory) 100%);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input,
+a {
+  font-family: inherit;
+}
+
+.container {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section {
+  position: relative;
+  padding: 64px 0;
+}
+
+.section-eyebrow {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(30px, 7vw, 46px);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--text-dark);
+  text-align: center;
+}
+
+.gold-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 16px auto 28px;
+  color: var(--gold-primary);
+  font-size: 16px;
+}
+
+.gold-divider::before,
+.gold-divider::after {
+  content: '';
+  width: 54px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+}
+
+.gold-divider.left-aligned {
+  justify-content: flex-start;
+  margin-left: 0;
+}
+
+.gold-divider.left-aligned::before {
+  display: none;
+}
+
+/* ==========================================================================
+   3-ВАРИАНТ: ҮЙЛӨНҮҮ КОНВЕРТИНИН АЧЫЛЫШЫ
+   ========================================================================== */
+
+.envelope-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 18px;
+  background: radial-gradient(circle at top, #FBF7F0 0%, #EFE5D5 62%, #E4D5BE 100%);
+  transition: opacity 0.8s var(--transition-smooth), visibility 0.8s var(--transition-smooth);
+}
+
+.envelope-overlay.is-dismissed {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.envelope-ambient-glow {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(229, 207, 163, 0.55) 0%, rgba(194, 155, 82, 0) 70%);
+  pointer-events: none;
+}
+
+.envelope-scene {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 390px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.envelope-kicker {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 20px;
+  color: var(--gold-dark);
+  letter-spacing: 0.03em;
+}
+
+.envelope {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  perspective: 1200px;
+  filter: drop-shadow(0 24px 40px rgba(72, 53, 24, 0.18));
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #E8DCC8 0%, #D9C7AB 100%);
+  border: 1px solid rgba(194, 155, 82, 0.45);
+}
+
+/* Конверттин ичинен чыгуучу чакыруу баракчасы */
+.envelope-card {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 10%;
+  bottom: 10%;
+  z-index: 2;
+  background: linear-gradient(180deg, #FFFDF9 0%, #FBF6EE 100%);
+  border: 1px solid var(--gold-border);
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(60, 44, 20, 0.1);
+  transform: translateY(0) scale(0.96);
+  opacity: 0;
+  transition:
+    transform 0.95s var(--transition-smooth) 0.35s,
+    opacity 0.7s ease 0.35s;
+}
+
+.envelope.is-opening .envelope-card {
+  transform: translateY(-42%) scale(1);
+  opacity: 1;
+  z-index: 6;
+}
+
+.card-ornament {
+  color: var(--gold-primary);
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.card-couple {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-dark);
+  line-height: 1.15;
+}
+
+.card-date {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--gold-dark);
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+.card-place {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Каптал жана астыңкы чөнтөктөр */
+.envelope-flap-left,
+.envelope-flap-right,
+.envelope-flap-bottom {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.envelope-flap-left {
+  z-index: 3;
+  background: linear-gradient(135deg, #F8F3EA 0%, #ECE1CE 100%);
+  clip-path: polygon(0 0, 54% 50%, 0 100%);
+  border-radius: 14px 0 0 14px;
+}
+
+.envelope-flap-right {
+  z-index: 3;
+  background: linear-gradient(225deg, #F5EFE4 0%, #E7DAC4 100%);
+  clip-path: polygon(100% 0, 46% 50%, 100% 100%);
+  border-radius: 0 14px 14px 0;
+}
+
+.envelope-flap-bottom {
+  z-index: 4;
+  background: linear-gradient(0deg, #E8DCC7 0%, #FAF6EE 100%);
+  clip-path: polygon(0 100%, 50% 44%, 100% 100%);
+  border-radius: 0 0 14px 14px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Үстүнкү ачылуучу капкак */
+.envelope-flap-top {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  background: linear-gradient(180deg, #FCF9F2 0%, #EFE4D0 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 56%);
+  border-radius: 14px 14px 0 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 14%;
+  transition: transform 0.85s var(--transition-smooth);
+}
+
+.envelope.is-opening .envelope-flap-top {
+  transform: rotateX(175deg);
+  z-index: 1;
+}
+
+.envelope-top-title {
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 6vw, 28px);
+  font-weight: 600;
+  font-style: italic;
+  color: var(--text-dark);
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: opacity 0.35s ease;
+}
+
+.envelope.is-opening .envelope-top-title {
+  opacity: 0;
+}
+
+/* Ортодогу алтын мөөр */
+.wax-seal {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  z-index: 7;
+  transform: translate(-50%, -50%);
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 248, 226, 0.75);
+  background: radial-gradient(circle at 30% 30%, #DFBC72 0%, #C29B52 55%, #96722E 100%);
+  box-shadow:
+    0 8px 18px rgba(112, 82, 27, 0.35),
+    inset 0 2px 4px rgba(255, 250, 232, 0.55);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.4s var(--transition-smooth), opacity 0.4s ease;
+}
+
+.wax-seal:hover {
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.wax-seal-ring {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 250, 232, 0.7);
+  display: grid;
+  place-items: center;
+}
+
+.wax-seal-monogram {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #FFFDF7;
+  text-shadow: 0 1px 2px rgba(68, 48, 12, 0.45);
+}
+
+.envelope.is-opening .wax-seal {
+  transform: translate(-50%, -50%) scale(0.4);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.btn-gold-primary {
+  appearance: none;
+  border: none;
+  border-radius: 999px;
+  padding: 15px 34px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #FFFDF9;
+  background: linear-gradient(135deg, #CFA85E 0%, #B1893E 100%);
+  box-shadow: var(--shadow-gold);
+  cursor: pointer;
+  transition: transform 0.3s var(--transition-smooth), box-shadow 0.3s ease;
+}
+
+.btn-gold-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(194, 155, 82, 0.34);
+}
+
+.btn-gold-primary:active {
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   МУЗЫКА БАШКАРУУ ПАНЕЛИ
+   ========================================================================== */
+
+.music-widget {
+  position: fixed;
+  right: 16px;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 120;
+  transition: opacity 0.5s ease, transform 0.5s var(--transition-smooth);
+}
+
+.music-widget.is-hidden {
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+}
+
+.music-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-border);
+  background: rgba(255, 253, 249, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--text-dark);
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: 0 8px 24px rgba(56, 42, 20, 0.12);
+  cursor: pointer;
+}
+
+.music-disc {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold-primary));
+  color: #FFFDF9;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+}
+
+.music-disc.is-spinning {
+  animation: slowSpin 7s linear infinite;
+}
+
+@keyframes slowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   НЕГИЗГИ САЙТ & БАШКЫ ЧАКЫРУУ
+   ========================================================================== */
+
+.invitation-main {
+  position: relative;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s var(--transition-smooth), transform 0.9s var(--transition-smooth);
+}
+
+.invitation-main.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.invitation-main.is-locked {
+  max-height: 100vh;
+  overflow: hidden;
+}
+
+.botanical-corner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 170px;
+  height: 170px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.hero-section {
+  padding: 18px 16px 32px;
+}
+
+.hero-frame {
+  position: relative;
+  max-width: 960px;
+  margin: 0 auto;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface-card);
+  border: 1px solid var(--gold-border);
+  box-shadow: var(--shadow-soft);
+}
+
+.hero-image-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  max-height: 620px;
+  overflow: hidden;
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+.hero-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(34, 26, 16, 0.14) 0%,
+    rgba(34, 26, 16, 0.35) 55%,
+    rgba(250, 247, 242, 0.96) 94%,
+    var(--bg-ivory) 100%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  margin-top: -84px;
+  padding: 0 22px 40px;
+  text-align: center;
+}
+
+.hero-subtitle {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  margin-bottom: 12px;
+}
+
+.hero-main-quote {
+  font-family: var(--font-serif);
+  font-size: clamp(27px, 7.2vw, 44px);
+  font-weight: 600;
+  line-height: 1.22;
+  color: var(--text-dark);
+  max-width: 720px;
+  margin: 0 auto 24px;
+}
+
+.couple-names-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.couple-name {
+  font-family: var(--font-serif);
+  font-size: clamp(36px, 9.5vw, 58px);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--text-dark);
+}
+
+.couple-amp {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(28px, 7vw, 42px);
+  color: var(--gold-primary);
+}
+
+.wedding-date-pill {
+  display: inline-block;
+  padding: 8px 24px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-primary);
+  background: rgba(255, 253, 249, 0.9);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--gold-dark);
+  margin-bottom: 20px;
+}
+
+.hero-secondary-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(19px, 4.8vw, 24px);
+  color: var(--text-muted);
+  max-width: 560px;
+  margin: 0 auto 26px;
+  line-height: 1.45;
+}
+
+.scroll-cue {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+}
+
+.scroll-line {
+  width: 1px;
+  height: 32px;
+  background: linear-gradient(180deg, var(--gold-primary), transparent);
+}
+
+/* ==========================================================================
+   КҮН САНАГЫ (COUNTDOWN)
+   ========================================================================== */
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.countdown-card {
+  background: var(--surface-card);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-md);
+  padding: 20px 12px;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+}
+
+.countdown-number {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: clamp(34px, 9vw, 48px);
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--gold-dark);
+}
+
+.countdown-label {
+  display: block;
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.countdown-note {
+  margin-top: 22px;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 19px;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   СҮЙҮҮ БАЯНЫ
+   ========================================================================== */
+
+.story-card {
+  background: var(--surface-card);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+}
+
+.story-photo-box {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-height: 540px;
+  overflow: hidden;
+}
+
+.story-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.story-text-box {
+  padding: 32px 22px;
+}
+
+.story-text-box .section-eyebrow,
+.story-text-box .section-title {
+  text-align: left;
+}
+
+.story-paragraph {
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.story-paragraph:last-child {
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   ПРОГРАММА ЖАНА ЖЕРИ
+   ========================================================================== */
+
+.details-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.detail-card {
+  background: var(--surface-card);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-md);
+  padding: 26px 20px;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+}
+
+.detail-icon {
+  font-size: 22px;
+  color: var(--gold-primary);
+  margin-bottom: 8px;
+}
+
+.detail-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  margin-bottom: 8px;
+}
+
+.detail-value {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text-dark);
+}
+
+.detail-sub {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.map-cta-wrap {
+  margin-top: 28px;
+  text-align: center;
+}
+
+.btn-outline-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  border: 1.5px solid var(--gold-primary);
+  background: var(--surface-card);
+  color: var(--gold-dark);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--shadow-soft);
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.btn-outline-gold:hover {
+  background: var(--gold-primary);
+  color: #FFFDF9;
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   СҮРӨТ ГАЛЕРЕЯСЫ
+   ========================================================================== */
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.gallery-item {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--surface-card);
+  border: 1px solid var(--gold-border);
+  box-shadow: var(--shadow-soft);
+  aspect-ratio: 4 / 5;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  transition: transform 0.6s var(--transition-smooth);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.03);
+}
+
+/* ==========================================================================
+   КОНОКТОРГО АРНАЛГАН СӨЗДӨР
+   ========================================================================== */
+
+.wishes-box {
+  background: linear-gradient(145deg, #FFFDF9 0%, #F7EFE2 100%);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-lg);
+  padding: 36px 24px;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+}
+
+.wishes-text {
+  font-family: var(--font-serif);
+  font-size: clamp(20px, 5vw, 25px);
+  line-height: 1.55;
+  color: var(--text-dark);
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   RSVP ФОРМАСЫ ЖАНА WHATSAPP
+   ========================================================================== */
+
+.rsvp-card {
+  background: var(--surface-card);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-lg);
+  padding: 34px 20px;
+  box-shadow: var(--shadow-soft);
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.rsvp-subtitle {
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 26px;
+}
+
+.rsvp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group.is-hidden {
+  display: none;
+}
+
+.form-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.form-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(194, 155, 82, 0.45);
+  background: var(--bg-ivory);
+  color: var(--text-dark);
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-input:focus {
+  border-color: var(--gold-primary);
+  box-shadow: 0 0 0 3px rgba(194, 155, 82, 0.16);
+  background: #FFFFFF;
+}
+
+.choice-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.choice-btn {
+  min-height: 50px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid rgba(194, 155, 82, 0.45);
+  background: var(--bg-ivory);
+  color: var(--text-dark);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.choice-btn.is-selected {
+  background: linear-gradient(135deg, #CFA85E 0%, #AD8439 100%);
+  border-color: var(--gold-dark);
+  color: #FFFDF9;
+  box-shadow: var(--shadow-gold);
+}
+
+.counter-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.counter-btn {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--gold-border);
+  background: var(--bg-champagne);
+  color: var(--text-dark);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.counter-input {
+  text-align: center;
+  font-weight: 600;
+}
+
+.message-preview-box {
+  background: var(--bg-champagne);
+  border: 1px das
